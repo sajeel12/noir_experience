@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Luxury Travel. Curated for the Exceptional.</title>
+  <meta name="description" content="Bespoke luxury transfers and VIP mobility services in Milan, Como, Venice, and beyond. White-glove concierge experience for discerning travelers." />
+  <meta name="keywords" content="luxury car service Milan, private transfer Como, VIP transportation Venice, luxury concierge Italy, private jet charter Europe" />
+  <!-- Google Fonts: Playfair Display, Bodoni, Cinzel, and Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'serif': ['"Playfair Display"', 'serif'],
+            'sans': ['Inter', 'sans-serif']
+          },
+          colors: {
+            'gold': {
+              50: '#fdf6e3',
+              100: '#f7e8c1',
+              200: '#f0d99e',
+              300: '#e9ca7b',
+              400: '#e2bb58',
+              500: '#dbac35',
+              600: '#b38c2b',
+              700: '#8a6c21',
+              800: '#614c17',
+              900: '#382c0d'
+            }
+          },
+          animation: {
+            'fade-in': 'fadeIn 1.5s ease-in-out',
+            'slide-up': 'slideUp 1s ease-out',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' }
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif;
+    }
+    .hero-video {
+      height: 100vh;
+      object-fit: cover;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: -1;
+    }
+    .nav-link:hover .nav-underline {
+      width: 100%;
+    }
+    .nav-underline {
+      height: 1px;
+      background-color: #dbac35;
+      width: 0;
+      transition: width 0.3s ease;
+      margin-top: 4px;
+    }
+    .btn-gold {
+      border: 1px solid #dbac35;
+      color: #dbac35;
+      transition: all 0.3s ease;
+    }
+    .btn-gold:hover {
+      background-color: #dbac35;
+      color: #000;
+    }
+    .service-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+    .language-switcher select {
+      background: transparent;
+      border: none;
+      color: #dbac35;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body class="bg-black text-white overflow-x-hidden">
+
+  <!-- Video Background -->
+  <video autoplay muted loop class="hero-video">
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-luxury-car-moving-along-a-road-with-the-sea-in-the-background-41623-large.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Overlay -->
+  <div class="overlay"></div>
+
+  <!-- Header -->
+  <header class="relative z-50 px-6 py-4 md:px-12 flex justify-between items-center">
+    <div class="text-2xl font-bold tracking-tight">
+      <span class="text-gold-400">NOIR</span><span class="text-white">EXPERIENCE</span>
+    </div>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher ml-auto md:ml-0">
+      <select class="bg-transparent text-sm focus:outline-none">
+        <option value="en" selected>EN</option>
+        <option value="it">IT</option>
+        <option value="fr">FR</option>
+        <option value="ar">AR</option>
+      </select>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button id="menuBtn" class="md:hidden ml-4 text-white focus:outline-none">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="fixed inset-0 bg-black bg-opacity-95 z-40 flex flex-col items-center justify-center hidden">
+    <button id="closeMenu" class="absolute top-6 right-6 text-white">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <nav class="text-center space-y-8">
+      <a href="#experiences" class="block text-2xl text-gold-400 hover:text-gold-300 transition">Experiences</a>
+      <a href="#concierge" class="block text-2xl text-gold-400 hover:text-gold-300 transition">Concierge Services</a>
+      <a href="#about" class="block text-2xl text-gold-400 hover:text-gold-300 transition">About</a>
+      <a href="#membership" class="block text-2xl text-gold-400 hover:text-gold-300 transition">Membership</a>
+      <a href="#contact" class="block text-2xl text-gold-400 hover:text-gold-300 transition">Contact / Book Now</a>
+    </nav>
+  </div>
+
+  <!-- Desktop Navigation -->
+  <nav class="hidden md:flex relative z-50 px-12 py-6 justify-center space-x-12 text-sm uppercase tracking-wider">
+    <a href="#experiences" class="nav-link text-white hover:text-gold-400 transition duration-300">Experiences</a>
+    <div class="nav-underline"></div>
+    <a href="#concierge" class="nav-link text-white hover:text-gold-400 transition duration-300">Concierge Services</a>
+    <div class="nav-underline"></div>
+    <a href="#about" class="nav-link text-white hover:text-gold-400 transition duration-300">About</a>
+    <div class="nav-underline"></div>
+    <a href="#membership" class="nav-link text-white hover:text-gold-400 transition duration-300">Membership</a>
+    <div class="nav-underline"></div>
+    <a href="#contact" class="nav-link text-white hover:text-gold-400 transition duration-300">Contact / Book Now</a>
+    <div class="nav-underline"></div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative z-10 flex flex-col items-center justify-center h-screen px-6 text-center">
+    <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 animate-fade-in leading-tight">
+      Luxury Travel.<br />
+      <span class="text-gold-400">Curated for the Exceptional.</span>
+    </h1>
+    <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl animate-slide-up">
+      Your gateway to bespoke mobility across Milan, Como, Venice, and Europe’s most exclusive destinations.
+    </p>
+    <a href="#contact" class="btn-gold px-8 py-3 text-sm font-semibold tracking-wider rounded-none hover:bg-gold-400 hover:text-black transition duration-300 animate-slide-up">
+      REQUEST ACCESS
+    </a>
+  </section>
+
+  <!-- Experiences Section -->
+  <section id="experiences" class="py-20 px-6 bg-black">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-center mb-16 text-gold-400">Experiences</h2>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+        <!-- Luxury Transfers -->
+        <div class="service-card bg-gray-900 p-8 rounded-none group">
+          <div class="h-48 bg-gray-800 mb-6 flex items-center justify-center">
+            <img src="https://placehold.co/600x400/1a1a1a/dbac35?text=Luxury+Transfers" alt="Luxury Transfers" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition" />
+          </div>
+          <h3 class="text-2xl font-semibold mb-4">Luxury Transfers</h3>
+          <p class="text-gray-400 mb-6">Discreet, first-class ground transportation in Milan, Como, Venice, and beyond. Arrive in style with our curated fleet of Rolls-Royce, Mercedes-Maybach, and Bentley vehicles.</p>
+          <a href="#transfers" class="text-gold-400 text-sm font-semibold hover:underline">Explore Fleet →</a>
+        </div>
+
+        <!-- Events & VIP Mobility -->
+        <div class="service-card bg-gray-900 p-8 rounded-none group">
+          <div class="h-48 bg-gray-800 mb-6 flex items-center justify-center">
+            <img src="https://placehold.co/600x400/1a1a1a/dbac35?text=VIP+Events" alt="VIP Events" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition" />
+          </div>
+          <h3 class="text-2xl font-semibold mb-4">Events & VIP Mobility</h3>
+          <p class="text-gray-400 mb-6">Exclusive access and seamless logistics for Fashion Week, Formula 1, Sanremo Festival, and private galas. Your presence, flawlessly orchestrated.</p>
+          <a href="#events" class="text-gold-400 text-sm font-semibold hover:underline">Learn More →</a>
+        </div>
+
+        <!-- Coming Soon: Yacht Charter -->
+        <div class="service-card bg-gray-900 p-8 rounded-none opacity-80 group">
+          <div class="h-48 bg-gradient-to-br from-gray-800 to-gray-900 mb-6 flex items-center justify-center">
+            <span class="text-gray-600 text-lg">Coming Soon</span>
+          </div>
+          <h3 class="text-2xl font-semibold mb-4">Yacht Charter</h3>
+          <p class="text-gray-500 mb-6">Luxury yachts across the Italian Riviera, French Côte d’Azur, and Mediterranean hotspots. Privacy, elegance, and open waters.</p>
+          <span class="text-gold-600 text-sm font-semibold">Launching 2025</span>
+        </div>
+
+        <!-- Coming Soon: Private Jet Charter -->
+        <div class="service-card bg-gray-900 p-8 rounded-none opacity-80 group">
+          <div class="h-48 bg-gradient-to-br from-gray-800 to-gray-900 mb-6 flex items-center justify-center">
+            <span class="text-gray-600 text-lg">Coming Soon</span>
+          </div>
+          <h3 class="text-2xl font-semibold mb-4">Private Jet Charter</h3>
+          <p class="text-gray-500 mb-6">Global access with VIP terminals and seamless connections. Fly on your schedule, in ultimate comfort.</p>
+          <span class="text-gold-600 text-sm font-semibold">Launching 2025</span>
+        </div>
+
+        <!-- Concierge Services -->
+        <div class="service-card bg-gray-900 p-8 rounded-none group">
+          <div class="h-48 bg-gray-800 mb-6 flex items-center justify-center">
+            <img src="https://placehold.co/600x400/1a1a1a/dbac35?text=Concierge" alt="Concierge Services" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition" />
+          </div>
+          <h3 class="text-2xl font-semibold mb-4">Concierge Services</h3>
+          <p class="text-gray-400 mb-6">From personal greeters to executive protection and lifestyle management — we handle every detail with discretion and excellence.</p>
+          <a href="#concierge" class="text-gold-400 text-sm font-semibold hover:underline">Discover →</a>
+        </div>
+
+        <!-- Fleet -->
+        <div class="service-card bg-gray-900 p-8 rounded-none group">
+          <div class="h-48 bg-gray-800 mb-6 flex items-center justify-center">
+            <img src="https://placehold.co/600x400/1a1a1a/dbac35?text=Our+Fleet" alt="Our Fleet" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition" />
+          </div>
+          <h3 class="text-2xl font-semibold mb-4">Our Fleet</h3>
+          <p class="text-gray-400 mb-6">Rolls-Royce Phantom, Bentley Bentayga, Mercedes S-Class Pullman. Every vehicle maintained to museum standards.</p>
+          <a href="#fleet" class="text-gold-400 text-sm font-semibold hover:underline">View Gallery →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 px-6 bg-gray-900">
+    <div class="max-w-5xl mx-auto text-center">
+      <h2 class="text-4xl font-bold mb-12 text-gold-400">Our Vision</h2>
+      <p class="text-xl text-gray-300 leading-relaxed mb-8">
+        Noir Experience was founded on a simple principle: true luxury lies not in opulence, but in discretion, precision, and personalization.
+      </p>
+      <p class="text-lg text-gray-400 leading-relaxed mb-12">
+        We serve a global clientele who expect more than transportation — they expect a seamless extension of their lifestyle. Whether arriving at Lake Como for a private concert or navigating Milan Fashion Week with absolute privacy, our white-glove service anticipates every need before it arises.
+      </p>
+      <div class="flex flex-col md:flex-row justify-center gap-8 text-center">
+        <div class="flex-1">
+          <div class="text-3xl font-bold text-gold-400 mb-2">15+</div>
+          <div class="text-gray-400">Years of Excellence</div>
+        </div>
+        <div class="flex-1">
+          <div class="text-3xl font-bold text-gold-400 mb-2">500+</div>
+          <div class="text-gray-400">VIP Clients Served</div>
+        </div>
+        <div class="flex-1">
+          <div class="text-3xl font-bold text-gold-400 mb-2">20+</div>
+          <div class="text-gray-400">Global Destinations</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20 px-6 bg-black">
+    <div class="max-w-4xl mx-auto text-center">
+      <h3 class="text-3xl font-semibold mb-12 text-gold-400">Client Testimonials</h3>
+      <div class="bg-gray-900 p-8 rounded-none max-w-2xl mx-auto">
+        <p class="text-lg italic text-gray-300 mb-6">“Noir handled our entire F1 weekend in Monza — from private jet coordination to a secured motorcade. Impeccable. Discreet. Flawless.”</p>
+        <p class="text-gold-400 font-medium">— A. Laurent, Paris</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Booking Section -->
+  <section id="contact" class="py-20 px-6 bg-gray-900">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl font-bold text-center mb-16 text-gold-400">Contact & Reservation</h2>
+      <form class="space-y-6">
+        <div class="grid md:grid-cols-2 gap-6">
+          <input type="text" placeholder="Full Name" class="bg-black border border-gray-700 px-4 py-3 w-full focus:border-gold-500 focus:outline-none" required />
+          <input type="email" placeholder="Email Address" class="bg-black border border-gray-700 px-4 py-3 w-full focus:border-gold-500 focus:outline-none" required />
+          <input type="tel" placeholder="Phone Number" class="bg-black border border-gray-700 px-4 py-3 w-full focus:border-gold-500 focus:outline-none" />
+          <select class="bg-black border border-gray-700 px-4 py-3 w-full focus:border-gold-500 focus:outline-none">
+            <option value="">Service Interest</option>
+            <option value="transfers">Luxury Transfers</option>
+            <option value="events">Events & VIP Mobility</option>
+            <option value="concierge">Concierge Services</option>
+            <option value="yacht">Yacht Charter (Coming Soon)</option>
+            <option value="jet">Private Jet (Coming Soon)</option>
+          </select>
+        </div>
+        <textarea placeholder="Special Requests or Itinerary Details" rows="5" class="bg-black border border-gray-700 px-4 py-3 w-full focus:border-gold-500 focus:outline-none"></textarea>
+        <div class="text-center">
+          <button type="submit" class="btn-gold px-10 py-3 text-sm font-semibold tracking-wider rounded-none hover:bg-gold-400 hover:text-black transition">
+            REQUEST ACCESS
+          </button>
+        </div>
+      </form>
+      <p class="text-center text-gray-500 text-sm mt-6">
+        All inquiries are handled with the highest level of confidentiality.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-6 border-t border-gray-800">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+      <div class="text-2xl font-bold mb-6 md:mb-0">
+        <span class="text-gold-400">NOIR</span><span class="text-white">EXPERIENCE</span>
+      </div>
+      <div class="flex space-x-8 text-sm text-gray-400">
+        <a href="#" class="hover:text-gold-400 transition">Privacy Policy</a>
+        <a href="#" class="hover:text-gold-400 transition">Terms of Service</a>
+        <a href="#" class="hover:text-gold-400 transition">Contact</a>
+      </div>
+    </div>
+    <div class="text-center text-gray-600 text-xs mt-8">
+      &copy; <span id="year">2024</span> Noir Experience. All rights reserved. Serving Milan, Como, Venice, and global destinations.
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const closeMenu = document.getElementById('closeMenu');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    });
+
+    closeMenu.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      document.body.style.overflow = '';
+    });
+
+    // Update year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          window.scrollTo({
+            top: target.offsetTop - 80,
+            behavior: 'smooth'
+          });
+          if (mobileMenu.classList.contains('hidden') === false) {
+            mobileMenu.classList.add('hidden');
+            document.body.style.overflow = '';
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
